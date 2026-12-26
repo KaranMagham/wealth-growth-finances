@@ -196,7 +196,31 @@ wealth-growth/
 
 # 📷 Screenshots
 
-Project screenshots will be added after development.
+The `public/` directory contains current application screenshots and branding assets:
+
+- `dashboard_1.png`, `dashboard_2.png`, `dashboard_3.png`
+- `analysis&report_1.png`, `analysis&report_2.png`, `analysis&report_3.png`
+- `g&b_1.png`, `g&b_2.png`
+- `home_panel.png`
+
+---
+
+# 📚 Documentation
+
+Detailed project documentation is available in [`docs/`](docs/):
+
+- [Project Overview](docs/01-Project-Overview.md)
+- [Requirements Specification](docs/02-Requirements-Specification.md)
+- [System Architecture](docs/03-System-Architecture.md)
+- [Database Design](docs/04-Database-Design.md)
+- [API Documentation](docs/05-API-Documentation.md)
+- [Authentication and Security](docs/06-Authentication-Security.md)
+- [Module Documentation](docs/07-Module-Documentation.md)
+- [AI Assistant Documentation](docs/08-AI-Assistant-Documentation.md)
+- [Testing Documentation](docs/09-Testing-Documentation.md)
+- [Deployment Guide](docs/10-Deployment-Guide.md)
+- [Known Limitations](docs/11-Known-Limitations.md)
+- [Future Enhancements](docs/12-Future-Enhancements.md)
 
 ---
 
@@ -205,13 +229,13 @@ Project screenshots will be added after development.
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/KaranMagham/wealth-growth.git
+git clone https://github.com/KaranMagham/wealth-growth-finances.git
 ```
 
 ## Navigate to the Project
 
 ```bash
-cd wealth-growth
+cd wealth-growth-finances
 ```
 
 ## Install Dependencies
