@@ -10,9 +10,10 @@ import {
   registerPushSubscription,
   removePushSubscription,
 } from "../src/lib/push-subscriptions/store.ts";
-import PushSubscription from "../src/models/PushSubscription.ts";
+import "../src/models/PushSubscription.ts";
 
 const mongoUri = process.env.MONGODB_TEST_URI;
+const PushSubscription = mongoose.model("PushSubscription");
 const runId = randomUUID();
 const endpointPrefix = `https://push.example.test/integration/${runId}`;
 
@@ -55,7 +56,7 @@ if (!mongoUri) {
 } else {
   test("live MongoDB push-subscription integration", async (suite) => {
     await mongoose.connect(mongoUri, {
-      dbName: "wealth_growth_push_subscription_integration",
+      dbName: "wealth_growth_push_sub_test",
     });
 
     try {
