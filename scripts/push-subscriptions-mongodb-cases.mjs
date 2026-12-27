@@ -36,6 +36,7 @@ function makeHandlers(userId) {
   return createPushSubscriptionHandlers({
     getSession: async () => ({ user: { id: userId } }),
     connectDB: async () => mongoose.connection,
+    validateEndpoint: async () => {},
     register: registerPushSubscription,
     remove: removePushSubscription,
   });

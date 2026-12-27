@@ -17,8 +17,21 @@ interface SessionLike {
 interface PushSubscriptionHandlersDependencies {
   getSession(headers: Headers): Promise<SessionLike | null>;
   connectDB(): Promise<unknown>;
+  validateEndpoint(endpoint: string): Promise<void>;
   register(userId: string, input: ReturnType<typeof validatePushSubscriptionInput>): Promise<string>;
   remove(userId: string, subscriptionId: string): Promise<boolean>;
+}
+
+function getErrorCode(error: unknown): string | undefined {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof error.code === "string"
+  ) {
+    return error.code;
+  }
+  return undefined;
 }
 
 function errorResponse(message: string, status: number) {
@@ -56,6 +69,30 @@ export function createPushSubscriptionHandlers(
         } catch (error: unknown) {
           if (error instanceof PushSubscriptionInputError) {
             return errorResponse(error.message, 400);
+          }
+          throw error;
+        }
+
+        try {
+          await dependencies.validateEndpoint(input.endpoint);
+        } catch (error: unknown) {
+          const code = getErrorCode(error);
+          if (
+            code === "invalid_endpoint" ||
+            code === "unapproved_host" ||
+            code === "unsafe_dns_answer"
+          ) {
+            return errorResponse(
+              "A valid approved HTTPS push endpoint is required.",
+              400
+            );
+          }
+          if (code === "dns_resolution_failed" || code === "dns_timeout") {
+            logFailure("Validate", error);
+            return errorResponse(
+              "Unable to verify push endpoint.",
+              503
+            );
           }
           throw error;
         }

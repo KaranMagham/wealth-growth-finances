@@ -30,7 +30,9 @@
 
 ## 11.5 Notification Limitations
 
-- External desktop and email delivery requires Novu configuration.
+- Email delivery requires Novu configuration; browser push requires VAPID
+  configuration and registered subscriptions.
+- Service-worker and subscription-management UI are not included in this phase.
 - SMTP is only used for password reset and external providers must support delivered templates.
 - Browser notification permission is controlled by the user and browser.
 - Repeated notifications use rule keys or delivery deduplication where implemented.

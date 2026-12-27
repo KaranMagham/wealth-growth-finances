@@ -7,10 +7,16 @@ import {
   registerPushSubscription,
   removePushSubscription,
 } from "@/lib/push-subscriptions/store";
+import { validatePushEndpoint } from "@/lib/push-subscriptions/endpoint-security";
+
+export const runtime = "nodejs";
 
 const handlers = createPushSubscriptionHandlers({
   getSession: (headers) => auth.api.getSession({ headers }),
   connectDB,
+  validateEndpoint: async (endpoint) => {
+    await validatePushEndpoint(endpoint);
+  },
   register: registerPushSubscription,
   remove: removePushSubscription,
 });

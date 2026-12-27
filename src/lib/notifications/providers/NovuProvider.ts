@@ -1,5 +1,4 @@
 import type {
-  NotificationChannel,
   NotificationEvent,
   NotificationProvider,
 } from "../types";
@@ -63,7 +62,7 @@ export class NovuProvider implements NotificationProvider {
           enabled: channels.includes("IN_APP"),
         },
         chat: {
-          enabled: channels.includes("DESKTOP"),
+          enabled: false,
         },
       },
     };

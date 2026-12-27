@@ -58,7 +58,8 @@ Most `/api/*` routes call Better Auth session helpers directly or use `getAuthen
 - **MongoDB:** primary application persistence.
 - **Gemini:** optional AI text generation and receipt analysis.
 - **Market providers:** stock, mutual-fund, crypto, and gold price routes.
-- **Novu:** optional desktop/email notification delivery.
+- **Novu:** optional email notification delivery.
+- **Web Push:** optional browser notification delivery to registered devices.
 - **SMTP:** password-reset email delivery.
 
 ## 3.6 Deployment Shape

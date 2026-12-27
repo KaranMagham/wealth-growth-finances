@@ -89,12 +89,18 @@ function createRequest(method, body) {
   });
 }
 
-function createHandlers({ userId, store = createStore() }) {
+function createHandlers({
+  userId,
+  store = createStore(),
+  validateEndpoint = async () => {},
+  onConnect = () => {},
+}) {
   return {
     store,
     handlers: createPushSubscriptionHandlers({
       getSession: async () => (userId ? { user: { id: userId } } : null),
-      connectDB: async () => undefined,
+      connectDB: async () => onConnect(),
+      validateEndpoint,
       register: (ownerId, input) => store.register(ownerId, input),
       remove: (ownerId, id) => store.remove(ownerId, id),
     }),
@@ -149,6 +155,44 @@ test("registration rejects client ownership and invalid endpoint or keys", async
   assert.equal(insecureEndpoint.status, 400);
   assert.equal(invalidKeys.status, 400);
   assert.equal(store.subscriptions.size, 0);
+});
+
+test("registration rejects unsafe endpoints before database access", async () => {
+  let connectCount = 0;
+  const { handlers, store } = createHandlers({
+    userId: USER_A,
+    validateEndpoint: async () => {
+      throw Object.assign(new Error("unsafe"), {
+        code: "unsafe_dns_answer",
+      });
+    },
+    onConnect: () => {
+      connectCount += 1;
+    },
+  });
+  const response = await handlers.POST(
+    createRequest("POST", makePayload())
+  );
+
+  assert.equal(response.status, 400);
+  assert.equal(connectCount, 0);
+  assert.equal(store.subscriptions.size, 0);
+});
+
+test("registration reports DNS validation outages as retryable service errors", async () => {
+  const { handlers } = createHandlers({
+    userId: USER_A,
+    validateEndpoint: async () => {
+      throw Object.assign(new Error("resolver timeout"), {
+        code: "dns_timeout",
+      });
+    },
+  });
+  const response = await handlers.POST(
+    createRequest("POST", makePayload())
+  );
+
+  assert.equal(response.status, 503);
 });
 
 test("registering the same endpoint twice for one user updates one record", async () => {

@@ -5,12 +5,9 @@ import Notification, {
   type NotificationDocument,
 } from "@/models/Notification";
 import { resolveChannels } from "@/lib/notifications/resolveChannels";
-import { NovuProvider } from "./providers/NovuProvider";
+import { deliverNotification } from "./deliverNotification";
 
-import type {
-  NotificationEvent,
-  NotificationChannel,
-} from "@/lib/notifications/types";
+import type { NotificationEvent } from "@/lib/notifications/types";
 
 type CreateNotificationInput = Omit<
   NotificationEvent,
@@ -36,8 +33,6 @@ function toObjectId(
 
   return new mongoose.Types.ObjectId(value);
 }
-
-const novu = new NovuProvider();
 
 export async function createNotification(
   input: CreateNotificationInput
@@ -81,26 +76,13 @@ export async function createNotification(
     throw error;
   }
 
-  // Send to Novu if EMAIL or DESKTOP is enabled
-  const novuChannels: NotificationChannel[] = [];
-  if (resolvedChannels.includes("EMAIL")) {
-    novuChannels.push("EMAIL");
-  }
-  if (resolvedChannels.includes("DESKTOP")) {
-    novuChannels.push("DESKTOP");
-  }
-
-  if (novuChannels.length > 0) {
-    const novuEvent: NotificationEvent = {
-      ...input,
-      userId: userIdStr,
-      channels: novuChannels,
-    };
-
-    novu.send(novuEvent).catch((err) => {
-      console.error("Novu send error:", err);
-    });
-  }
+  void deliverNotification({
+    ...input,
+    userId: userIdStr,
+    channels: resolvedChannels,
+  }).catch((error: unknown) => {
+    console.error("Notification delivery orchestration failed:", error);
+  });
 
   return doc;
 }

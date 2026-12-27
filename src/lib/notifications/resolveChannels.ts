@@ -15,22 +15,13 @@ type PreferenceDocument = {
   [key: string]: unknown;
 };
 
-export async function resolveChannels(
-  userId: string,
-  category: NotificationCategory
-): Promise<NotificationChannel[]> {
-  const preferences =
-    (await NotificationPreference.findOne({
-      userId,
-    }).lean()) as PreferenceDocument | null;
-
-  if (preferences?.enabled === false) {
+export function selectPreferenceChannels(
+  selected: PreferenceChannels | undefined,
+  enabled: boolean | undefined
+): NotificationChannel[] {
+  if (enabled === false) {
     return [];
   }
-
-  const selected = preferences?.[category] as
-    | PreferenceChannels
-    | undefined;
 
   const channels: NotificationChannel[] = [];
 
@@ -47,4 +38,20 @@ export async function resolveChannels(
   }
 
   return channels;
+}
+
+export async function resolveChannels(
+  userId: string,
+  category: NotificationCategory
+): Promise<NotificationChannel[]> {
+  const preferences =
+    (await NotificationPreference.findOne({
+      userId,
+    }).lean()) as PreferenceDocument | null;
+
+  const selected = preferences?.[category] as
+    | PreferenceChannels
+    | undefined;
+
+  return selectPreferenceChannels(selected, preferences?.enabled);
 }

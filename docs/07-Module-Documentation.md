@@ -75,7 +75,15 @@ Main route: `/analysis`
 
 Notifications are grouped by category and severity. Channel selection checks the global enabled flag and per-category in-app, desktop, and email preferences.
 
-External delivery uses Novu. Email and password reset delivery use SMTP/Nodemailer.
+In-app notifications and their history are stored in MongoDB. Email delivery uses
+Novu, while the desktop preference sends privacy-safe browser push notifications
+to registered devices. Push payloads use fixed category copy and relative
+same-origin destinations; they do not include notification metadata or financial
+details. The low-balance producer is not sent through browser push pending review
+of its financial calculation.
+
+Browser push requires VAPID configuration and at least one registered device.
+Service-worker and subscription-management UI work is out of scope for this phase.
 
 Main routes: `/notifications`, `/notification-preferences`, `/settings/notifications`
 
