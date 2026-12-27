@@ -62,7 +62,17 @@ Mongoose queries use the authenticated ID. For example, transaction, budget, goa
 
 Admin routes are the explicit exception and are protected separately.
 
-## 6.8 Security Limitations
+## 6.8 Browser Push Subscriptions
+
+Push subscription registration and removal require a Better Auth session.
+Ownership is derived only from `session.user.id`; request bodies cannot select
+an owner. The endpoint has a global unique index so one browser endpoint cannot
+be transferred between accounts, and removal queries both the subscription ID
+and authenticated user ID. Payloads validate HTTPS endpoints, encryption keys,
+and bounded device metadata. Subscription endpoints and encryption keys must
+not be written to application logs or returned to clients.
+
+## 6.9 Security Limitations
 
 - AI responses are not a substitute for professional financial advice.
 - The application does not currently add a dedicated audit trail to every successful API mutation.

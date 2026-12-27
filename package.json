@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:wealth-assistant": "tsx scripts/wealth-assistant-cases.mjs",
-    "test:contributions": "node --test scripts/contribution-cases.mjs"
+    "test:contributions": "node --test scripts/contribution-cases.mjs",
+    "test:push-subscriptions": "tsx --test scripts/push-subscription-cases.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.21.0",

@@ -88,6 +88,23 @@ The analysis route accepts `period`, `from`, and `to` query parameters.
 | `GET`, `PATCH` | `/api/notifications/preferences` | Alternate preference route |
 | `GET`, `PUT` | `/api/settings` | Read/update settings |
 
+### Browser push subscriptions
+
+`POST /api/push-subscriptions` registers or updates a device subscription for
+the authenticated user. It accepts an HTTPS `endpoint`, Web Push `keys`
+(`p256dh` and `auth` as base64url strings), optional `deviceInfo`, and an
+optional `expirationTime` in Unix milliseconds. The server derives ownership
+from the session; clients must not send `userId`.
+
+Successful registration returns `{ "success": true, "subscriptionId": "..." }`.
+Registering the same endpoint for the same user updates that subscription.
+An endpoint already owned by another user returns `409`.
+
+`DELETE /api/push-subscriptions` accepts
+`{ "subscriptionId": "..." }` and removes only a subscription owned by the
+authenticated user. A missing or other-user subscription returns `404`.
+Neither endpoint returns subscription encryption keys or the push endpoint.
+
 ## 5.8 AI Assistant
 
 | Method | Route | Purpose |
