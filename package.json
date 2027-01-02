@@ -11,7 +11,9 @@
     "test:contributions": "node --test scripts/contribution-cases.mjs",
     "test:push-subscriptions": "tsx --test scripts/push-subscription-cases.mjs",
     "test:web-push-provider": "node --conditions=react-server --import tsx --test scripts/web-push-provider-cases.mjs",
-    "test:notification-delivery": "node --conditions=react-server --import tsx --test scripts/notification-delivery-cases.mjs"
+    "test:notification-delivery": "node --conditions=react-server --import tsx --test scripts/notification-delivery-cases.mjs",
+    "test:push-service-worker": "node --test scripts/push-service-worker-cases.mjs",
+    "test:notification-preferences": "node --conditions=react-server --import tsx --test scripts/notification-preferences-cases.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.21.0",
