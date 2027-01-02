@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/hooks/useSession";
 import BrowserPushSettings from "@/components/notifications/BrowserPushSettings";
+import { toEditablePreferences } from "@/lib/notifications/editablePreferences";
 import {
     ArrowLeft,
     Banknote,
@@ -126,7 +127,7 @@ export default function NotificationPreferencesPage() {
             const response = await fetch("/api/notifications/preferences", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(preferences),
+                body: JSON.stringify(toEditablePreferences(preferences)),
             });
             if (!response.ok) throw new Error("Failed to save preferences");
             setSaved(true);
