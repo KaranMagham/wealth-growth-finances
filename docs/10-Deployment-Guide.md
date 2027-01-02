@@ -40,8 +40,9 @@ npm run dev
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_SCANNER_MODEL` | Gemini assistant and receipt scanning |
 | `AI_ENABLED`, `AI_ENABLE_WEB_SEARCH` | AI feature flags |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Password reset email |
-| `NOVU_API_KEY`, `NOVU_NOTIFICATION_WORKFLOW_ID`, `NOVU_API_URL` | External notifications |
+| `NOVU_API_KEY`, `NOVU_NOTIFICATION_WORKFLOW_ID`, `NOVU_API_URL` | Email notifications |
 | `NEXT_PUBLIC_NOVU_APPLICATION_IDENTIFIER` | Browser notification inbox |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Browser push delivery |
 | `MARKET_DATA_API_KEY`, `GOLD_PRICE_API_URL` | Market and gold data |
 | `CRON_API_KEY` | Scheduled summary authorization |
 | `NEXT_PUBLIC_APP_URL` | Public URL used by notifications/layout |

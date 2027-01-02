@@ -83,7 +83,9 @@ details. The low-balance producer is not sent through browser push pending revie
 of its financial calculation.
 
 Browser push requires VAPID configuration and at least one registered device.
-Service-worker and subscription-management UI work is out of scope for this phase.
+The `/notification-preferences` page registers the root service worker and
+supports enabling or disabling push for the current browser. Permission is
+requested only after the user selects the enable action.
 
 Main routes: `/notifications`, `/notification-preferences`, `/settings/notifications`
 

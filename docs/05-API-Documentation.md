@@ -105,6 +105,10 @@ An endpoint already owned by another user returns `409`.
 authenticated user. A missing or other-user subscription returns `404`.
 Neither endpoint returns subscription encryption keys or the push endpoint.
 
+The authenticated `/notification-preferences` page registers
+`/service-worker.js`, requests browser permission after an explicit user action,
+and uses these endpoints to enable or remove the current browser subscription.
+
 ## 5.8 AI Assistant
 
 | Method | Route | Purpose |

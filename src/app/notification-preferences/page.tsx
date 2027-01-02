@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/hooks/useSession";
+import BrowserPushSettings from "@/components/notifications/BrowserPushSettings";
 import {
     ArrowLeft,
     Banknote,
@@ -235,6 +236,8 @@ export default function NotificationPreferencesPage() {
                         </div>
                     </div>
                 </section>
+
+                <BrowserPushSettings />
 
                 <section className="mt-8 space-y-4">
                     {/* Master toggle */}
